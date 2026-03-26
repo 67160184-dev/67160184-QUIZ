@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Form Validation Example</title>
+
+    <style>
+      /* ตกแต่งหน้าฟอร์ม */
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .form-box {
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        width: 300px;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+      }
+
+      button {
+        width: 100%;
+        padding: 10px;
+        background: #4f46e5;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      .message {
+        margin-top: 10px;
+        font-size: 14px;
+      }
+
+      .error {
+        color: red;
+      }
+
+      .success {
+        color: green;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- กล่องฟอร์ม -->
+    <div class="form-box">
+      <h3>สมัครสมาชิก</h3>
+
+      <!-- ฟอร์มสำหรับกรอกข้อมูล -->
+      <form id="myForm">
+        <!-- input สำหรับชื่อ -->
+        <label>ชื่อ</label>
+        <input type="text" id="name" />
+
+        <!-- input สำหรับอีเมล -->
+        <label>อีเมล</label>
+        <input type="text" id="email" />
+
+        <!-- ปุ่ม submit -->
+        <button type="submit">ส่งข้อมูล</button>
+      </form>
+
+      <!-- div สำหรับแสดงข้อความ error หรือ success -->
+      <div id="message" class="message"></div>
+    </div>
+
+    <script>
+      /* เลือก element ของฟอร์ม */
+      const form = document.getElementById("myForm");
+
+      /* เลือก element input ชื่อ */
+      const nameInput = document.getElementById("name");
+
+      /* เลือก element input อีเมล */
+      const emailInput = document.getElementById("email");
+
+      /* element สำหรับแสดงข้อความ */
+      const message = document.getElementById("message");
+
+      /* เมื่อผู้ใช้กด submit ฟอร์ม */
+      form.addEventListener("submit", function (event) {
+        /* ป้องกันไม่ให้หน้าเว็บ reload */
+        event.preventDefault();
+
+        /* อ่านค่าที่ผู้ใช้กรอก */
+        let name = nameInput.value.trim();
+        let email = emailInput.value.trim();
+
+        /* ล้างข้อความก่อนหน้า */
+        message.textContent = "";
+        message.className = "message";
+
+        /* ตรวจสอบว่าชื่อว่างหรือไม่ */
+        if (name === "") {
+          message.textContent = "กรุณากรอกชื่อ";
+          message.classList.add("error");
+          return;
+        }
+
+        /* ตรวจสอบว่าอีเมลว่างหรือไม่ */
+        if (email === "") {
+          message.textContent = "กรุณากรอกอีเมล";
+          message.classList.add("error");
+          return;
+        }
+
+        /* regex สำหรับตรวจสอบรูปแบบ email */
+        const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+        /* ตรวจสอบว่า email format ถูกต้องหรือไม่ */
+        if (!email.match(emailPattern)) {
+          message.textContent = "รูปแบบอีเมลไม่ถูกต้อง";
+          message.classList.add("error");
+          return;
+        }
+
+        /* ถ้าข้อมูลถูกต้องทั้งหมด */
+        message.textContent = "ส่งข้อมูลสำเร็จ!";
+        message.classList.add("success");
+      });
+    </script>
+  </body>
+</html>

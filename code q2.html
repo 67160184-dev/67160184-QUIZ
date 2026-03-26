@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechNews — บทความเทคโนโลยี</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Sarabun:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ── CSS Variables ── */
+      :root {
+        --ink: #1a1208;
+        --cream: #f5f0e8;
+        --warm: #ede6d6;
+        --accent: #c0392b;
+        --gold: #b8860b;
+        --muted: #7a6e60;
+        --border: #d4c9b0;
+        --col-gap: 2rem;
+      }
+
+      /* ── Reset ── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Sarabun", sans-serif;
+        background: var(--cream);
+        color: var(--ink);
+        line-height: 1.7;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      /* ── HEADER ── */
+      header {
+        background: var(--ink);
+        color: var(--cream);
+        padding: 0 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 3px solid var(--accent);
+      }
+      .header-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .logo-icon {
+        width: 38px;
+        height: 38px;
+        background: var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        font-weight: 900;
+        color: #fff;
+        border-radius: 4px;
+      }
+      .logo-name {
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+      }
+      .logo-name span {
+        color: var(--accent);
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 1.8rem;
+      }
+      nav a {
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #d4c9b0;
+        transition: color 0.2s;
+      }
+      nav a:hover,
+      nav a.active {
+        color: var(--accent);
+      }
+
+      /* ── HERO STRIP ── */
+      .hero-strip {
+        background: var(--warm);
+        border-bottom: 1px solid var(--border);
+        padding: 2.5rem 2rem;
+        text-align: center;
+      }
+      .hero-strip h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 5vw, 3.6rem);
+        font-weight: 900;
+        line-height: 1.15;
+        color: var(--ink);
+      }
+      .hero-strip p {
+        margin-top: 0.6rem;
+        color: var(--muted);
+        font-size: 1rem;
+      }
+      .hero-divider {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 1.2rem;
+      }
+      .hero-divider span {
+        height: 1px;
+        width: 80px;
+        background: var(--border);
+        display: block;
+      }
+      .hero-divider em {
+        color: var(--gold);
+        font-style: normal;
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      /* ── PAGE WRAPPER ── */
+      .page-wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+        display: grid;
+        grid-template-columns: 1fr 280px;
+        gap: var(--col-gap);
+        align-items: start;
+      }
+
+      /* ── MAIN CONTENT ── */
+      main {
+      }
+
+      /* article card */
+      article {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        overflow: hidden;
+        margin-bottom: 2.5rem;
+        transition: box-shadow 0.25s;
+      }
+      article:hover {
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.09);
+      }
+
+      .article-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 1.2rem 1.6rem 0.4rem;
+        font-size: 0.78rem;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+      }
+      .tag {
+        background: var(--accent);
+        color: #fff;
+        padding: 0.15rem 0.6rem;
+        border-radius: 2px;
+        font-weight: 600;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .tag.blue {
+        background: #2980b9;
+      }
+      .tag.green {
+        background: #27ae60;
+      }
+
+      article h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+        padding: 0.3rem 1.6rem 0.6rem;
+        line-height: 1.3;
+      }
+      article h2 a:hover {
+        color: var(--accent);
+      }
+
+      /* section inside article */
+      article section {
+        padding: 0 1.6rem 1.4rem;
+      }
+      article section p {
+        color: #3a3028;
+        font-size: 0.95rem;
+        margin-bottom: 0.8rem;
+      }
+
+      /* sub-sections */
+      article section h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.05rem;
+        color: var(--ink);
+        border-left: 3px solid var(--gold);
+        padding-left: 0.7rem;
+        margin: 1.2rem 0 0.5rem;
+      }
+
+      .read-more {
+        display: inline-block;
+        margin-top: 0.4rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+        text-transform: uppercase;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.2s;
+      }
+      .read-more:hover {
+        border-color: var(--accent);
+      }
+
+      /* image placeholder */
+      .article-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        background: linear-gradient(135deg, #e8dfc8 0%, #c9bfa5 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        user-select: none;
+      }
+
+      /* ── ASIDE / SIDEBAR ── */
+      aside {
+        position: sticky;
+        top: 80px;
+      }
+
+      .sidebar-widget {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 1.4rem;
+        margin-bottom: 1.8rem;
+      }
+      .widget-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1rem;
+        font-weight: 700;
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      /* category list */
+      .category-list {
+        list-style: none;
+      }
+      .category-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--warm);
+        font-size: 0.9rem;
+      }
+      .category-list li:last-child {
+        border-bottom: none;
+      }
+      .category-list a:hover {
+        color: var(--accent);
+      }
+      .cat-count {
+        background: var(--warm);
+        border-radius: 20px;
+        padding: 0.1rem 0.55rem;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      /* popular posts */
+      .popular-post {
+        display: flex;
+        gap: 0.9rem;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid var(--warm);
+        align-items: flex-start;
+      }
+      .popular-post:last-child {
+        border-bottom: none;
+      }
+      .pop-thumb {
+        width: 56px;
+        height: 56px;
+        flex-shrink: 0;
+        background: linear-gradient(135deg, #d4c9b0, #b8a88a);
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+      }
+      .pop-info {
+        font-size: 0.83rem;
+      }
+      .pop-info strong {
+        display: block;
+        line-height: 1.3;
+        margin-bottom: 0.2rem;
+      }
+      .pop-info time {
+        color: var(--muted);
+        font-size: 0.76rem;
+      }
+
+      /* tags cloud */
+      .tags-cloud {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .cloud-tag {
+        background: var(--warm);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        padding: 0.2rem 0.7rem;
+        font-size: 0.78rem;
+        color: var(--muted);
+        transition: all 0.2s;
+        cursor: pointer;
+      }
+      .cloud-tag:hover {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--ink);
+        color: var(--warm);
+        padding: 3rem 2rem 1.5rem;
+        border-top: 3px solid var(--accent);
+      }
+      .footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .footer-top {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 2.5rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid #3a3028;
+      }
+      .footer-brand p {
+        font-size: 0.88rem;
+        color: #a09080;
+        margin-top: 0.8rem;
+        line-height: 1.6;
+      }
+      .footer-col h4 {
+        font-family: "Playfair Display", serif;
+        font-size: 0.9rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--cream);
+        margin-bottom: 0.9rem;
+      }
+      .footer-col ul {
+        list-style: none;
+      }
+      .footer-col li {
+        margin-bottom: 0.5rem;
+      }
+      .footer-col a {
+        font-size: 0.85rem;
+        color: #a09080;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: var(--accent);
+      }
+
+      /* social links */
+      .social-links {
+        display: flex;
+        gap: 0.8rem;
+        margin-top: 1.1rem;
+      }
+      .social-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #2a2018;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        color: var(--warm);
+        transition:
+          background 0.2s,
+          transform 0.2s;
+        border: 1px solid #3a3028;
+      }
+      .social-btn:hover {
+        background: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1.2rem;
+        font-size: 0.78rem;
+        color: #6a5e50;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 768px) {
+        .page-wrapper {
+          grid-template-columns: 1fr;
+        }
+        aside {
+          position: static;
+        }
+        .footer-top {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+        nav ul {
+          gap: 1rem;
+        }
+        nav a {
+          font-size: 0.78rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header>
+      <div class="header-inner">
+        <!-- Logo -->
+        <div class="logo">
+          <div class="logo-icon">T</div>
+          <span class="logo-name">Tech<span>News</span></span>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav aria-label="เมนูหลัก">
+          <ul>
+            <li><a href="#" class="active">หน้าแรก</a></li>
+            <li><a href="#">เทคโนโลยี</a></li>
+            <li><a href="#">ธุรกิจ</a></li>
+            <li><a href="#">วิทยาศาสตร์</a></li>
+            <li><a href="#">บทวิเคราะห์</a></li>
+            <li><a href="#">ติดต่อเรา</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ═══════════ HERO ═══════════ -->
+    <div class="hero-strip" role="banner">
+      <h1>บทความเทคโนโลยีและนวัตกรรม</h1>
+      <p>อัปเดตข่าวสาร ความรู้ และแนวโน้มเทคโนโลยีล่าสุดสำหรับคุณ</p>
+      <div class="hero-divider">
+        <span></span>
+        <em>✦ ทุกวัน ทุกเทรนด์ ทุกความรู้</em>
+        <span></span>
+      </div>
+    </div>
+
+    <!-- ═══════════ PAGE WRAPPER (main + aside) ═══════════ -->
+    <div class="page-wrapper">
+      <!-- ════ MAIN CONTENT ════ -->
+      <main aria-label="บทความหลัก">
+        <!-- ── Article 1 ── -->
+        <article>
+          <div class="article-img" role="img" aria-label="ภาพปก AI">🤖</div>
+          <div class="article-meta">
+            <span class="tag">AI</span>
+            <time datetime="2025-03-20">20 มีนาคม 2568</time>
+            <span>•</span>
+            <span>โดย สมชาย เทคโนกุล</span>
+          </div>
+          <h2>
+            <a href="#"
+              >ปัญญาประดิษฐ์กับการเปลี่ยนแปลงอุตสาหกรรมโลจิสติกส์ในปี 2025</a
+            >
+          </h2>
+          <section aria-labelledby="ai-section-1">
+            <p>
+              เทคโนโลยี AI กำลังปฏิวัติห่วงโซ่อุปทานทั่วโลก
+              ตั้งแต่การพยากรณ์ความต้องการสินค้าไปจนถึงการจัดการคลังสินค้าอัตโนมัติ
+              บริษัทยักษ์ใหญ่อย่าง Amazon และ DHL ได้นำ AI
+              มาใช้ลดต้นทุนการดำเนินงานได้มากกว่า 30%
+            </p>
+
+            <h3>การพยากรณ์ความต้องการ (Demand Forecasting)</h3>
+            <p>
+              ระบบ AI
+              สามารถวิเคราะห์ข้อมูลย้อนหลังหลายล้านรายการเพื่อคาดการณ์ปริมาณสินค้าได้อย่างแม่นยำ
+              ลดปัญหาสินค้าขาดหรือล้นสต็อก
+              ซึ่งช่วยประหยัดต้นทุนได้อย่างมีนัยสำคัญ
+            </p>
+
+            <h3>หุ่นยนต์ในคลังสินค้า (Warehouse Robotics)</h3>
+            <p>
+              หุ่นยนต์ที่ขับเคลื่อนด้วย AI สามารถทำงานได้ตลอด 24 ชั่วโมง
+              ลดข้อผิดพลาดจากมนุษย์ และเพิ่มความเร็วในการจัดเตรียมสินค้าออเดอร์
+            </p>
+
+            <a href="#" class="read-more">อ่านต่อ →</a>
+          </section>
+        </article>
+
+        <!-- ── Article 2 ── -->
+        <article>
+          <div class="article-img" role="img" aria-label="ภาพปก Cloud">☁️</div>
+          <div class="article-meta">
+            <span class="tag blue">Cloud</span>
+            <time datetime="2025-03-18">18 มีนาคม 2568</time>
+            <span>•</span>
+            <span>โดย วรรณา ดิจิตอล</span>
+          </div>
+          <h2>
+            <a href="#"
+              >Cloud Computing เปลี่ยนโฉมธุรกิจ SME ไทยอย่างไรในยุค Digital
+              Economy</a
+            >
+          </h2>
+          <section aria-labelledby="cloud-section-1">
+            <p>
+              บริการ Cloud ไม่ใช่แค่เทคโนโลยีสำหรับบริษัทใหญ่อีกต่อไป SME
+              ไทยจำนวนมากเริ่มนำ Cloud มาใช้เพื่อลดต้นทุน IT
+              และเพิ่มความยืดหยุ่นในการทำธุรกิจ
+            </p>
+
+            <h3>ประโยชน์สำหรับ SME</h3>
+            <p>
+              การใช้ Cloud ช่วยให้ SME ไม่ต้องลงทุนซื้อ Server ราคาแพง
+              สามารถปรับขนาดทรัพยากรได้ตามความต้องการ
+              และเข้าถึงซอฟต์แวร์ระดับองค์กรได้ในราคาย่อมเยา
+            </p>
+
+            <h3>ความปลอดภัยของข้อมูล</h3>
+            <p>
+              ผู้ให้บริการ Cloud ชั้นนำมักมีมาตรฐานความปลอดภัยสูงกว่าระบบ
+              On-Premise ของธุรกิจขนาดเล็กส่วนใหญ่ พร้อมระบบสำรองข้อมูลอัตโนมัติ
+            </p>
+
+            <a href="#" class="read-more">อ่านต่อ →</a>
+          </section>
+        </article>
+
+        <!-- ── Article 3 ── -->
+        <article>
+          <div class="article-img" role="img" aria-label="ภาพปก EV">⚡</div>
+          <div class="article-meta">
+            <span class="tag green">ยานยนต์</span>
+            <time datetime="2025-03-15">15 มีนาคม 2568</time>
+            <span>•</span>
+            <span>โดย ปิยะ อนาคตไกล</span>
+          </div>
+          <h2>
+            <a href="#"
+              >รถยนต์ไฟฟ้าในไทย: โอกาสและความท้าทายของโครงสร้างพื้นฐาน</a
+            >
+          </h2>
+          <section aria-labelledby="ev-section-1">
+            <p>
+              ตลาด EV ในประเทศไทยเติบโตอย่างรวดเร็ว
+              แต่ความสำเร็จระยะยาวยังขึ้นอยู่กับการพัฒนาโครงสร้างพื้นฐาน
+              โดยเฉพาะสถานีชาร์จที่ครอบคลุมทั่วประเทศ
+            </p>
+
+            <h3>สถานการณ์ปัจจุบัน</h3>
+            <p>
+              ปี 2024 ยอดขาย EV ในไทยเพิ่มขึ้นกว่า 200% จากปีก่อนหน้า
+              โดยส่วนใหญ่เป็นรถยนต์จากผู้ผลิตจีน เช่น BYD และ MG
+              ซึ่งมีราคาที่เข้าถึงได้มากกว่า
+            </p>
+
+            <h3>นโยบายภาครัฐ</h3>
+            <p>
+              รัฐบาลไทยมีแผนสนับสนุน EV ผ่านมาตรการลดภาษีนำเข้าและเป้าหมายให้
+              30% ของการผลิตรถยนต์ในประเทศเป็น EV ภายในปี 2030
+            </p>
+
+            <a href="#" class="read-more">อ่านต่อ →</a>
+          </section>
+        </article>
+      </main>
+
+      <!-- ════ SIDEBAR ════ -->
+      <aside aria-label="ข้อมูลเพิ่มเติม">
+        <!-- หมวดหมู่ -->
+        <section class="sidebar-widget" aria-labelledby="cat-heading">
+          <h2 class="widget-title" id="cat-heading">หมวดหมู่</h2>
+          <ul class="category-list">
+            <li>
+              <a href="#">ปัญญาประดิษฐ์ (AI)</a
+              ><span class="cat-count">24</span>
+            </li>
+            <li>
+              <a href="#">Cloud Computing</a><span class="cat-count">18</span>
+            </li>
+            <li>
+              <a href="#">Cybersecurity</a><span class="cat-count">15</span>
+            </li>
+            <li>
+              <a href="#">ยานยนต์ไฟฟ้า</a><span class="cat-count">12</span>
+            </li>
+            <li><a href="#">Blockchain</a><span class="cat-count">9</span></li>
+            <li>
+              <a href="#">Startup &amp; นวัตกรรม</a
+              ><span class="cat-count">31</span>
+            </li>
+            <li><a href="#">โลจิสติกส์</a><span class="cat-count">20</span></li>
+          </ul>
+        </section>
+
+        <!-- บทความยอดนิยม -->
+        <section class="sidebar-widget" aria-labelledby="pop-heading">
+          <h2 class="widget-title" id="pop-heading">บทความยอดนิยม</h2>
+          <div class="popular-post">
+            <div class="pop-thumb">🔒</div>
+            <div class="pop-info">
+              <strong>ภัยคุกคาม Ransomware ที่ SME ควรรู้</strong>
+              <time datetime="2025-03-10">10 มีนาคม 2568</time>
+            </div>
+          </div>
+          <div class="popular-post">
+            <div class="pop-thumb">🚀</div>
+            <div class="pop-info">
+              <strong>5 Startup ไทยที่น่าจับตามอง 2025</strong>
+              <time datetime="2025-03-08">8 มีนาคม 2568</time>
+            </div>
+          </div>
+          <div class="popular-post">
+            <div class="pop-thumb">📱</div>
+            <div class="pop-info">
+              <strong>เปรียบเทียบ Smartphone Flagship 2025</strong>
+              <time datetime="2025-03-05">5 มีนาคม 2568</time>
+            </div>
+          </div>
+        </section>
+
+        <!-- แท็กคลาวด์ -->
+        <section class="sidebar-widget" aria-labelledby="tag-heading">
+          <h2 class="widget-title" id="tag-heading">แท็กยอดนิยม</h2>
+          <div class="tags-cloud">
+            <span class="cloud-tag">AI</span>
+            <span class="cloud-tag">Machine Learning</span>
+            <span class="cloud-tag">IoT</span>
+            <span class="cloud-tag">5G</span>
+            <span class="cloud-tag">Blockchain</span>
+            <span class="cloud-tag">Cloud</span>
+            <span class="cloud-tag">Startup</span>
+            <span class="cloud-tag">EV</span>
+            <span class="cloud-tag">Cybersecurity</span>
+            <span class="cloud-tag">Logistics</span>
+            <span class="cloud-tag">Big Data</span>
+            <span class="cloud-tag">Fintech</span>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <!-- Brand Column -->
+          <div class="footer-brand">
+            <div class="logo">
+              <div class="logo-icon">T</div>
+              <span class="logo-name">Tech<span>News</span></span>
+            </div>
+            <p>
+              แหล่งข่าวเทคโนโลยีและนวัตกรรมชั้นนำของไทย นำเสนอบทความ
+              วิเคราะห์เชิงลึก และแนวโน้มอุตสาหกรรมที่คุณไว้วางใจได้
+            </p>
+
+            <!-- Social Links -->
+            <nav aria-label="โซเชียลมีเดีย">
+              <div class="social-links">
+                <a href="#" class="social-btn" aria-label="Facebook">📘</a>
+                <a href="#" class="social-btn" aria-label="Twitter / X">🐦</a>
+                <a href="#" class="social-btn" aria-label="Instagram">📷</a>
+                <a href="#" class="social-btn" aria-label="YouTube">▶️</a>
+                <a href="#" class="social-btn" aria-label="LINE">💬</a>
+              </div>
+            </nav>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer-col">
+            <h4>ลิงก์ด่วน</h4>
+            <ul>
+              <li><a href="#">หน้าแรก</a></li>
+              <li><a href="#">บทความล่าสุด</a></li>
+              <li><a href="#">หมวดหมู่</a></li>
+              <li><a href="#">บทวิเคราะห์</a></li>
+              <li><a href="#">Podcast</a></li>
+              <li><a href="#">Newsletter</a></li>
+            </ul>
+          </div>
+
+          <!-- About -->
+          <div class="footer-col">
+            <h4>เกี่ยวกับเรา</h4>
+            <ul>
+              <li><a href="#">ทีมงาน</a></li>
+              <li><a href="#">นโยบายความเป็นส่วนตัว</a></li>
+              <li><a href="#">ข้อกำหนดการใช้งาน</a></li>
+              <li><a href="#">ลงโฆษณา</a></li>
+              <li><a href="#">ติดต่อกองบรรณาธิการ</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <p>© 2568 TechNews Thailand. สงวนลิขสิทธิ์ทุกประการ.</p>
+          <p>พัฒนาด้วย ❤️ สำหรับคนรักเทคโนโลยี</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

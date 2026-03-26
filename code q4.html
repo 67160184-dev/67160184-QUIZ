@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Flexbox & Grid Example</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --main: #0f172a;
+        --accent: #06b6d4;
+        --bg: #f1f5f9;
+        --card: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Sarabun", sans-serif;
+        background: var(--bg);
+        color: #334155;
+      }
+
+      /* GRID LAYOUT */
+
+      .page {
+        display: grid;
+        grid-template-columns: 1fr 260px;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas:
+          "header header"
+          "hero hero"
+          "main sidebar"
+          "footer footer";
+        min-height: 100vh;
+      }
+
+      /* HEADER */
+
+      header {
+        grid-area: header;
+        background: var(--main);
+        color: white;
+        padding: 20px 40px;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 700;
+      }
+
+      .menu {
+        display: flex;
+        gap: 25px;
+      }
+
+      .menu a {
+        color: #cbd5f5;
+        text-decoration: none;
+      }
+
+      .menu a:hover {
+        color: white;
+      }
+
+      /* HERO */
+
+      .hero {
+        grid-area: hero;
+        background: linear-gradient(120deg, #06b6d4, #3b82f6);
+        color: white;
+        padding: 60px;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+        margin-bottom: 15px;
+      }
+
+      /* MAIN */
+
+      main {
+        grid-area: main;
+        padding: 40px;
+      }
+
+      /* FLEX CARD */
+
+      .cards {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        background: var(--card);
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        flex: 1 1 250px;
+      }
+
+      /* SIDEBAR */
+
+      aside {
+        grid-area: sidebar;
+        background: white;
+        padding: 30px;
+        border-left: 1px solid #e2e8f0;
+      }
+
+      .sidebar-menu {
+        list-style: none;
+        margin-top: 20px;
+      }
+
+      .sidebar-menu li {
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+      }
+
+      /* FOOTER */
+
+      footer {
+        grid-area: footer;
+        background: var(--main);
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <header>
+        <div class="navbar">
+          <div class="logo">TechPortal</div>
+
+          <div class="menu">
+            <a href="#">หน้าแรก</a>
+            <a href="#">บทความ</a>
+            <a href="#">Tutorial</a>
+            <a href="#">ติดต่อ</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero">
+        <h1>เรียนรู้ Web Development</h1>
+        <p>ตัวอย่างการใช้งาน CSS Grid และ Flexbox ในการออกแบบเว็บไซต์</p>
+      </section>
+
+      <main>
+        <h2>บทความแนะนำ</h2>
+
+        <div class="cards">
+          <div class="card">
+            <h3>CSS Grid Layout</h3>
+            <p>
+              ใช้สำหรับจัดโครงสร้างหลักของหน้าเว็บ เช่น header sidebar และ
+              content
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Flexbox Layout</h3>
+            <p>
+              เหมาะสำหรับจัดองค์ประกอบย่อย เช่น navigation bar หรือ card layout
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Responsive Design</h3>
+            <p>การออกแบบเว็บไซต์ให้แสดงผลได้ดีบนทุกอุปกรณ์</p>
+          </div>
+        </div>
+      </main>
+
+      <aside>
+        <h3>หมวดหมู่</h3>
+
+        <ul class="sidebar-menu">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>Web Security</li>
+        </ul>
+      </aside>
+
+      <footer>
+        <p>© 2026 Web Development Example</p>
+      </footer>
+    </div>
+  </body>
+</html>
